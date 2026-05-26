@@ -1,0 +1,2 @@
+Add a 1200×900 PNG named screenshot.png in this folder before publishing.
+WordPress shows it in Appearance → Themes.

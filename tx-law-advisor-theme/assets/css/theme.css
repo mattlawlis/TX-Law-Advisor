@@ -1,0 +1,1683 @@
+/* ============================================================================
+   TX Law Advisor — Theme stylesheet
+   Typography + chrome (header, footer, hero, content scaffolding).
+   Plugin-specific UI lives in the plugin's own CSS; this file only styles the
+   editorial wrapper around it.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   Fonts
+   ---------------------------------------------------------------------------- */
+@font-face {
+  font-family: "DeLaPaz";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("../fonts/DeLaPaz-ExtraLight.otf") format("opentype");
+}
+@font-face {
+  font-family: "DeLaPaz";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/DeLaPaz-Light.otf") format("opentype");
+}
+@font-face {
+  font-family: "DeLaPaz";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/DeLaPaz-Regular.otf") format("opentype");
+}
+@font-face {
+  font-family: "DeLaPaz";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/DeLaPaz-SemiBold.otf") format("opentype");
+}
+@font-face {
+  font-family: "DeLaPaz Caps";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/DeLaPaz-Caps-Regular.otf") format("opentype");
+}
+
+/* ----------------------------------------------------------------------------
+   Design tokens
+   ---------------------------------------------------------------------------- */
+:root {
+  /* Brand */
+  --tx-navy:           #243164;
+  --tx-navy-deep:      #182246;
+  --tx-navy-lifted:    #303F78;
+  --tx-navy-soft:      #42518B;
+  --tx-red:            #BF2336;
+  --tx-red-deep:       #9F1D2D;
+  --tx-red-signal:     #D43A4B;
+  --tx-red-tint:       #F8D9DE;
+
+  /* Surfaces */
+  --tx-white:          #FFFFFF;
+  --tx-paper:          #F5F6FA;
+  --tx-paper-blue:     #E8EBF4;
+  --tx-divider:        #D8DDEB;
+  --tx-mist:           #F1F2F6;
+
+  /* Ink */
+  --tx-black:          #000000;
+  --tx-ink:            #111111;
+  --tx-charcoal:       #252A38;
+  --tx-grey:           #34394D;
+  --tx-slate:          #5E6478;
+  --tx-slate-light:    #A7ADBF;
+  --tx-slate-pale:     #CBD0DE;
+
+  /* Typography */
+  --tx-font-sans:      "DeLaPaz", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tx-font-display:   "DeLaPaz", "DeLaPaz Caps", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing scale */
+  --tx-space-1:  0.25rem;
+  --tx-space-2:  0.5rem;
+  --tx-space-3:  0.75rem;
+  --tx-space-4:  1rem;
+  --tx-space-5:  1.5rem;
+  --tx-space-6:  2rem;
+  --tx-space-7:  3rem;
+  --tx-space-8:  4rem;
+  --tx-space-9:  6rem;
+  --tx-space-10: 9rem;
+
+  /* Radii + elevation */
+  --tx-radius-sm:  6px;
+  --tx-radius:     12px;
+  --tx-radius-lg:  20px;
+  --tx-radius-xl:  28px;
+
+  --tx-shadow-sm: 0 1px 2px rgba(24, 34, 70, 0.06), 0 4px 12px rgba(24, 34, 70, 0.05);
+  --tx-shadow:    0 8px 24px rgba(24, 34, 70, 0.10);
+  --tx-shadow-lg: 0 24px 50px rgba(24, 34, 70, 0.18);
+
+  /* Layout */
+  --tx-container:      1240px;
+  --tx-container-wide: 1440px;
+  --tx-gutter:         clamp(1rem, 4vw, 2rem);
+  --tx-header-h:       82px;
+}
+
+/* ----------------------------------------------------------------------------
+   Base reset (kept gentle so the block editor can still drive layout)
+   ---------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--tx-paper);
+  color: var(--tx-ink);
+  font-family: var(--tx-font-sans);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--tx-navy);
+  color: #fff;
+  padding: 12px 18px;
+  z-index: 9999;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+a {
+  color: var(--tx-red);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover,
+a:focus-visible {
+  color: var(--tx-red-deep);
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--tx-divider);
+  margin: var(--tx-space-7) 0;
+}
+
+::selection {
+  background: var(--tx-navy);
+  color: #fff;
+}
+
+/* ----------------------------------------------------------------------------
+   Typography (per brand rules: caps + 1px tracking on headings, no tracking on body)
+   ---------------------------------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6,
+.tx-heading {
+  font-family: var(--tx-font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--tx-navy);
+  margin: 0 0 var(--tx-space-4);
+  line-height: 1.1;
+}
+
+h1, .tx-h1 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  margin-bottom: var(--tx-space-5);
+}
+h2, .tx-h2 { font-size: clamp(1.375rem, 2.4vw, 2rem); line-height: 1.15; }
+h3, .tx-h3 { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.25; font-weight: 400; }
+h4, .tx-h4 { font-size: 1.125rem; line-height: 1.3; }
+h5, .tx-h5 { font-size: 1rem; line-height: 1.35; }
+h6, .tx-h6 { font-size: 0.8125rem; line-height: 1.4; }
+
+.tx-display {
+  font-family: var(--tx-font-display);
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  line-height: 1.05;
+  color: var(--tx-navy);
+}
+
+.tx-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--tx-font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--tx-red);
+  margin: 0 0 var(--tx-space-3);
+}
+
+.tx-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+p, ul, ol, blockquote, dl, table {
+  margin: 0 0 var(--tx-space-4);
+}
+
+p {
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
+.tx-lede {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.55;
+  color: var(--tx-grey);
+  font-weight: 200;
+}
+
+blockquote {
+  border-left: 3px solid var(--tx-red);
+  padding: var(--tx-space-3) var(--tx-space-5);
+  font-size: 1.25rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--tx-grey);
+}
+
+code, kbd, pre, samp {
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--tx-mist);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ----------------------------------------------------------------------------
+   Layout helpers
+   ---------------------------------------------------------------------------- */
+
+.tx-container {
+  width: 100%;
+  max-width: var(--tx-container);
+  margin: 0 auto;
+  padding-left: var(--tx-gutter);
+  padding-right: var(--tx-gutter);
+}
+
+.tx-container--wide {
+  max-width: var(--tx-container-wide);
+}
+
+.tx-section {
+  padding-top: clamp(3rem, 7vw, 6rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.tx-section--snug {
+  padding-top: clamp(1rem, 2.5vw, 1.75rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.tx-section--navy {
+  /* Dark navy → lighter navy (no red gradients per brand guidance). */
+  background: linear-gradient(180deg, var(--tx-navy-deep) 0%, var(--tx-navy) 100%);
+  color: var(--tx-white);
+}
+.tx-section--navy h1,
+.tx-section--navy h2,
+.tx-section--navy h3,
+.tx-section--navy h4,
+.tx-section--navy .tx-eyebrow {
+  color: var(--tx-white);
+}
+.tx-section--navy .tx-eyebrow {
+  color: rgba(255, 255, 255, 0.78);
+}
+.tx-section--navy p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.tx-section--paper {
+  background: var(--tx-paper);
+}
+
+.tx-section--mist {
+  background: var(--tx-mist);
+}
+
+.tx-section--white {
+  background: var(--tx-white);
+}
+
+/* ----------------------------------------------------------------------------
+   Buttons
+   ---------------------------------------------------------------------------- */
+
+/*
+ * Shared button shell — every theme button (`.tx-btn*`) inherits these so
+ * border-radius / padding / typography never drift between variants.
+ */
+.tx-btn,
+.tx-btn-ghost,
+.tx-btn-secondary,
+.tx-btn-on-dark,
+a.tx-btn,
+a.tx-btn-ghost,
+a.tx-btn-secondary,
+a.tx-btn-on-dark,
+button.tx-btn,
+button.tx-btn-ghost,
+button.tx-btn-secondary,
+button.tx-btn-on-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  font-family: var(--tx-font-display);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Primary — solid red CTA */
+.tx-btn,
+a.tx-btn,
+button.tx-btn {
+  background: var(--tx-red);
+  color: var(--tx-white);
+  box-shadow: 0 4px 18px rgba(191, 35, 54, 0.28);
+}
+.tx-btn:hover,
+.tx-btn:focus-visible {
+  background: var(--tx-red-deep);
+  color: var(--tx-white);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(159, 29, 45, 0.34);
+}
+
+/* Secondary — solid navy */
+.tx-btn-secondary,
+a.tx-btn-secondary,
+button.tx-btn-secondary {
+  background: var(--tx-navy);
+  color: var(--tx-white);
+  box-shadow: 0 4px 18px rgba(36, 49, 100, 0.25);
+}
+.tx-btn-secondary:hover,
+.tx-btn-secondary:focus-visible {
+  background: var(--tx-navy-deep);
+  color: var(--tx-white);
+  transform: translateY(-1px);
+}
+
+/* Ghost — outlined, transparent */
+.tx-btn-ghost,
+a.tx-btn-ghost,
+button.tx-btn-ghost {
+  background: transparent;
+  color: var(--tx-navy);
+  border-color: var(--tx-divider);
+  box-shadow: none;
+}
+.tx-btn-ghost:hover,
+.tx-btn-ghost:focus-visible {
+  background: var(--tx-paper-blue);
+  border-color: var(--tx-navy);
+  color: var(--tx-navy-deep);
+}
+
+/* On-dark — white pill that pops over hero/CTA backgrounds. Inherits all
+   shape/typography from the shared shell so it's never accidentally square. */
+.tx-btn-on-dark,
+a.tx-btn-on-dark,
+button.tx-btn-on-dark {
+  background: var(--tx-white);
+  color: var(--tx-navy-deep);
+  border-color: var(--tx-white);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+.tx-btn-on-dark:hover,
+.tx-btn-on-dark:focus-visible {
+  background: var(--tx-paper-blue);
+  color: var(--tx-navy-deep);
+  border-color: var(--tx-paper-blue);
+  transform: translateY(-1px);
+}
+
+/* ----------------------------------------------------------------------------
+   Site header
+   ---------------------------------------------------------------------------- */
+
+.tx-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--tx-divider);
+}
+
+.tx-site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tx-space-5);
+  min-height: var(--tx-header-h);
+}
+
+.tx-site-header__brand {
+  /* flex-shrink: 0 prevents the brand from getting squeezed when the rest of
+     the header (hamburger + action buttons) competes for horizontal space on
+     small viewports — that competition was distorting the logo aspect ratio. */
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--tx-navy);
+}
+
+.tx-site-header__brand img,
+.tx-site-header__brand .tx-brand-mark {
+  /* Override the global `img { max-width: 100%; height: auto }` reset so the
+     mark keeps its intrinsic aspect ratio (horizontal logo ≈5.47:1). */
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: min(260px, 58vw);
+  max-height: 44px;
+  object-fit: contain;
+  object-position: left center;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .tx-site-header__brand img,
+  .tx-site-header__brand .tx-brand-mark {
+    height: 34px;
+    max-height: 34px;
+    max-width: min(220px, 50vw);
+  }
+
+  .tx-site-header__inner {
+    gap: 8px;
+    min-width: 0;
+  }
+}
+
+.tx-site-header__nav {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tx-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--tx-space-5);
+  align-items: center;
+}
+
+.tx-nav-list a {
+  font-family: var(--tx-font-display);
+  font-weight: 600;
+  font-size: 0.78125rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--tx-grey);
+  text-decoration: none;
+  padding: 8px 4px;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+/* The animated red underline is for TOP-LEVEL nav links only. We scope by
+   `> li > a` so that descendants inside a mega-menu panel (which lives
+   inside the same .tx-nav-list <li>) do not inherit the underline. */
+.tx-nav-list > li > a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 0;
+  background: var(--tx-red);
+  transition: width 0.18s ease;
+}
+
+.tx-nav-list > li > a:hover,
+.tx-nav-list > li > a:focus-visible,
+.tx-nav-list > li.current-menu-item > a,
+.tx-nav-list > li.current_page_item > a {
+  color: var(--tx-navy);
+}
+
+.tx-nav-list > li > a:hover::after,
+.tx-nav-list > li.current-menu-item > a::after,
+.tx-nav-list > li.current_page_item > a::after {
+  width: 100%;
+}
+
+/* Belt-and-suspenders: nothing inside a mega-menu panel should ever get
+   the nav underline, even if a future selector tightens up the cascade. */
+.tx-megamenu__panel a::after {
+  display: none !important;
+  content: none !important;
+}
+
+.tx-site-header__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tx-site-header__actions .tx-btn,
+.tx-site-header__actions .tx-btn-ghost,
+.tx-site-header__actions .tx-btn-secondary {
+  padding: 10px 18px;
+  font-size: 0.75rem;
+  letter-spacing: 1.2px;
+  border-radius: 999px;
+}
+
+/* Mobile nav toggle */
+.tx-nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--tx-divider);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--tx-navy);
+}
+
+.tx-nav-toggle__bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  margin: 4px 0;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+@media (max-width: 960px) {
+  .tx-nav-toggle { display: inline-flex; flex-direction: column; }
+
+  .tx-site-header__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--tx-divider);
+    padding: 18px var(--tx-gutter);
+    box-shadow: var(--tx-shadow);
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .tx-site-header.is-nav-open .tx-site-header__nav {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .tx-nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--tx-space-3);
+    width: 100%;
+  }
+
+  .tx-nav-list a {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--tx-divider);
+  }
+
+  .tx-nav-list > li > a::after { display: none; }
+
+  .tx-site-header__actions .tx-btn,
+  .tx-site-header__actions .tx-btn-ghost {
+    padding: 8px 14px;
+    font-size: 0.7rem;
+  }
+
+  /* "List Your Firm" lives in the collapsible nav on small screens (see header.php). */
+  .tx-site-header__actions > a.tx-btn:not(.tx-btn-ghost) {
+    display: none !important;
+  }
+
+  .tx-nav-mobile-register {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    background: var(--tx-red);
+    color: #fff !important;
+    border: 1px solid var(--tx-red-deep);
+  }
+
+  .tx-nav-mobile-register:hover,
+  .tx-nav-mobile-register:focus-visible {
+    color: #fff !important;
+    background: var(--tx-red-deep);
+  }
+
+  .tx-nav-mobile-inbox {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(36, 49, 100, 0.06);
+    border: 1px solid rgba(36, 49, 100, 0.18);
+    color: var(--tx-primary, #243164) !important;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .tx-nav-mobile-inbox__icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .tx-nav-mobile-inbox__label {
+    flex: 1;
+  }
+
+  .tx-nav-mobile-inbox__badge {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #c8102e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+  }
+}
+
+.tx-nav-mobile-register,
+.tx-nav-mobile-inbox {
+  display: none;
+}
+
+/* On desktop, also hide the desktop inbox pill on the smallest breakpoint
+   shared with the drawer to avoid duplication, since the drawer link takes
+   over below 720px. */
+@media (max-width: 720px) {
+  .tx-header-inbox {
+    display: none !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Hero
+   ---------------------------------------------------------------------------- */
+
+.tx-hero {
+  position: relative;
+  overflow: hidden;
+  /* Dark navy → mid navy → lighter navy. No red gradients, no purple bleed. */
+  background: linear-gradient(180deg, var(--tx-navy-deep) 0%, var(--tx-navy) 55%, var(--tx-navy-lifted) 100%);
+  color: #fff;
+  padding: clamp(4rem, 9vw, 8rem) 0 calc(clamp(4rem, 9vw, 7rem) + env(safe-area-inset-bottom, 0px));
+}
+
+.tx-hero::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto auto;
+  width: 60vmin;
+  height: 60vmin;
+  /* Subtle blue lift instead of red bleed. */
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+}
+
+.tx-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -30% 0;
+  width: 70vmin;
+  height: 70vmin;
+  background: radial-gradient(circle at 60% 60%, rgba(48, 63, 120, 0.5) 0%, rgba(48, 63, 120, 0) 60%);
+  pointer-events: none;
+}
+
+.tx-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.tx-hero h1,
+.tx-hero .tx-display {
+  color: #fff;
+  margin-bottom: var(--tx-space-5);
+}
+
+.tx-hero p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  max-width: 60ch;
+  font-weight: 200;
+  margin-bottom: var(--tx-space-6);
+}
+
+.tx-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tx-space-3);
+  margin-bottom: var(--tx-space-6);
+}
+
+.tx-hero__meta {
+  display: flex;
+  gap: var(--tx-space-5);
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.66);
+  font-weight: 300;
+  flex-wrap: wrap;
+}
+
+.tx-hero__meta strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.tx-hero__visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Desktop hero video: 9:16 (portrait), no crop. Width is constrained so the
+   tall frame doesn't blow out the hero column height. */
+.tx-hero__video {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(72vh, 620px);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: var(--tx-navy-deep);
+  border-radius: var(--tx-radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 880px) {
+  .tx-hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .tx-hero__visual {
+    order: -1;
+  }
+  /* Mobile retains the existing tighter rectangular framing — covers, hides
+     borders, smaller maximum dimensions. */
+  .tx-hero__video {
+    width: min(420px, 92vw);
+    aspect-ratio: 16 / 10;
+    max-height: 240px;
+    object-fit: cover;
+  }
+}
+
+/* Primary menu items that duplicate header CTAs on desktop stay in the menu for mobile. */
+@media (min-width: 961px) {
+  .tx-nav-item--register-cta,
+  .tx-nav-item--login-cta {
+    display: none !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Value props / feature row
+   ---------------------------------------------------------------------------- */
+
+.tx-feature-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.tx-feature {
+  background: #fff;
+  border: 1px solid var(--tx-divider);
+  border-radius: var(--tx-radius-lg);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  box-shadow: var(--tx-shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.tx-feature:hover {
+  transform: translateY(-4px);
+  border-color: var(--tx-navy-soft);
+  box-shadow: var(--tx-shadow);
+}
+
+.tx-feature__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--tx-paper-blue);
+  color: var(--tx-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--tx-space-4);
+  font-size: 1.5rem;
+}
+
+.tx-feature h3 {
+  font-size: 1.05rem;
+  margin: 0 0 var(--tx-space-2);
+  color: var(--tx-navy);
+}
+
+.tx-feature p {
+  margin: 0;
+  color: var(--tx-grey);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------------------
+   Stat band
+   ---------------------------------------------------------------------------- */
+
+.tx-stat-band {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--tx-space-5);
+  padding: var(--tx-space-5) clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--tx-navy-deep);
+  border-radius: var(--tx-radius-xl);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.tx-stat-band::after {
+  /* Subtle blue lift, no red. */
+  content: "";
+  position: absolute;
+  inset: -50% -20% auto auto;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.tx-stat {
+  position: relative;
+  z-index: 1;
+}
+
+.tx-stat__num {
+  display: block;
+  font-family: var(--tx-font-display);
+  font-weight: 200;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  letter-spacing: 1px;
+  line-height: 1;
+  color: #fff;
+}
+
+.tx-stat__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78125rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ----------------------------------------------------------------------------
+   Pre-footer CTA module
+   ---------------------------------------------------------------------------- */
+
+.tx-cta-module {
+  position: relative;
+  overflow: hidden;
+  /* Solid navy — no gradient, no red glow per brand guidance. */
+  background: var(--tx-navy);
+  color: #fff;
+  border-radius: var(--tx-radius-xl);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
+  text-align: center;
+}
+
+.tx-cta-module::before {
+  content: none;
+}
+
+.tx-cta-module > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tx-cta-module h2 {
+  color: #fff;
+  margin-bottom: var(--tx-space-4);
+}
+
+.tx-cta-module p {
+  max-width: 56ch;
+  margin: 0 auto var(--tx-space-6);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.tx-cta-module__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--tx-space-3);
+  justify-content: center;
+}
+
+/* ----------------------------------------------------------------------------
+   Footer
+   ---------------------------------------------------------------------------- */
+
+.tx-site-footer {
+  background: var(--tx-navy-deep);
+  color: rgba(255, 255, 255, 0.72);
+  padding: clamp(3rem, 6vw, 5rem) 0 var(--tx-space-5);
+  font-size: 0.9375rem;
+}
+
+.tx-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.tx-footer-brand img {
+  height: 64px;
+  width: auto;
+  margin-bottom: var(--tx-space-4);
+}
+
+.tx-footer-brand p {
+  max-width: 36ch;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.66);
+  font-weight: 200;
+}
+
+.tx-footer-col h6 {
+  color: #fff;
+  font-size: 0.78125rem;
+  letter-spacing: 1.5px;
+  margin: 0 0 var(--tx-space-3);
+}
+
+.tx-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.tx-footer-col a {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  font-weight: 300;
+}
+
+.tx-footer-col a:hover,
+.tx-footer-col a:focus-visible {
+  color: #fff;
+}
+
+.tx-footer-bottom {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: var(--tx-space-4);
+  padding-bottom: var(--tx-space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tx-space-3);
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tx-footer-bottom__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tx-footer-bottom__legal a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  padding: 6px 14px;
+  line-height: 1.5;
+}
+
+.tx-footer-bottom__legal a:hover {
+  color: #fff;
+}
+
+/* Bullet dividers between legal links — drawn as CSS pseudo-elements so the
+   markup stays clean. Works with both the direct <a> fallback and wp_nav_menu's
+   <li> wrappers. */
+.tx-footer-bottom__legal a + a::before,
+.tx-footer-bottom__legal li + li::before {
+  content: "·";
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 700;
+  pointer-events: none;
+  /* Pull the bullet to sit centered between two padded links. */
+  margin-left: -8px;
+  margin-right: -2px;
+}
+
+.tx-footer-bottom__legal li {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 880px) {
+  .tx-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tx-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  /* Stack the bottom row, center the legal links, and give them generous
+     even spacing with visible dividers. Extra padding above the disclaimer. */
+  .tx-footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .tx-footer-bottom__legal {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .tx-footer-bottom__legal a {
+    padding: 8px 16px;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Page chrome
+   ---------------------------------------------------------------------------- */
+
+.tx-page-header {
+  background: linear-gradient(180deg, var(--tx-navy-deep) 0%, var(--tx-navy) 100%);
+  color: #fff;
+  padding: clamp(3rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.tx-page-header::before {
+  content: "";
+  position: absolute;
+  inset: -50% -20% auto auto;
+  width: 60vmin;
+  height: 60vmin;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+}
+
+.tx-page-header__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.tx-page-header h1 {
+  color: #fff;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.tx-page-header p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.125rem;
+  margin: var(--tx-space-3) 0 0;
+  max-width: 70ch;
+  font-weight: 200;
+}
+
+.tx-page-content {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  background: var(--tx-paper);
+}
+
+.tx-page-content > .tx-container > article,
+.tx-page-content > .tx-container > .tx-prose {
+  background: #fff;
+  border: 1px solid var(--tx-divider);
+  border-radius: var(--tx-radius-lg);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  box-shadow: var(--tx-shadow-sm);
+}
+
+.tx-prose h2,
+.tx-prose h3,
+.tx-prose h4 {
+  margin-top: var(--tx-space-6);
+}
+
+.tx-prose img {
+  border-radius: var(--tx-radius);
+  margin: var(--tx-space-5) 0;
+}
+
+/* ----------------------------------------------------------------------------
+   Blog post card / list
+   ---------------------------------------------------------------------------- */
+
+.tx-post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--tx-space-5);
+}
+
+.tx-post-card {
+  background: #fff;
+  border: 1px solid var(--tx-divider);
+  border-radius: var(--tx-radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tx-post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--tx-shadow);
+}
+
+.tx-post-card__thumb {
+  aspect-ratio: 16 / 10;
+  background: var(--tx-paper-blue);
+  overflow: hidden;
+}
+
+.tx-post-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tx-post-card__body {
+  padding: var(--tx-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--tx-space-3);
+  flex: 1;
+}
+
+.tx-post-card__meta {
+  font-size: 0.75rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--tx-slate);
+}
+
+.tx-post-card h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.tx-post-card h3 a {
+  color: var(--tx-navy);
+  text-decoration: none;
+}
+
+.tx-post-card h3 a:hover {
+  color: var(--tx-red);
+}
+
+.tx-post-card__excerpt {
+  color: var(--tx-grey);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   404
+   ---------------------------------------------------------------------------- */
+
+.tx-404 {
+  text-align: center;
+  padding: clamp(4rem, 10vw, 8rem) 0;
+}
+
+.tx-404__num {
+  font-family: var(--tx-font-display);
+  font-weight: 200;
+  font-size: clamp(6rem, 18vw, 12rem);
+  letter-spacing: 1px;
+  line-height: 1;
+  color: var(--tx-navy);
+  margin: 0 0 var(--tx-space-4);
+}
+
+/* ----------------------------------------------------------------------------
+   Search form
+   ---------------------------------------------------------------------------- */
+
+.tx-search-form {
+  display: flex;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--tx-divider);
+  border-radius: 999px;
+  padding: 6px 6px 6px 18px;
+  box-shadow: var(--tx-shadow-sm);
+  align-items: center;
+}
+
+.tx-search-form input[type="search"] {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--tx-ink);
+  padding: 8px 0;
+  outline: none;
+  font-weight: 300;
+}
+
+.tx-search-form button {
+  border: 0;
+  cursor: pointer;
+  background: var(--tx-navy);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: var(--tx-font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  transition: background 0.15s ease;
+}
+
+.tx-search-form button:hover {
+  background: var(--tx-navy-deep);
+}
+
+/* ----------------------------------------------------------------------------
+   Block editor alignment overrides
+   ---------------------------------------------------------------------------- */
+
+.entry-content > * {
+  margin-block: var(--tx-space-4);
+}
+
+.alignwide,
+.alignfull {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.alignfull {
+  width: 100vw;
+  max-width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* ----------------------------------------------------------------------------
+   Mega-menus (Legal Topics & Q&A, Legal Insights)
+   ---------------------------------------------------------------------------- */
+
+.tx-megamenu-list {
+  display: flex;
+  align-items: center;
+  gap: var(--tx-space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tx-megamenu {
+  position: relative;
+}
+/* The mega-menu trigger can be either a <button> (when rendered standalone
+   by `txla_render_megamenus`) OR the first <a> inside a primary-menu <li>
+   when we've attached a panel to the user's existing menu item. Both get
+   the same trigger styling. */
+.tx-megamenu__trigger,
+.tx-megamenu > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--tx-font-display);
+  font-weight: 600;
+  font-size: 0.78125rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--tx-grey);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.15s ease;
+}
+.tx-megamenu__trigger::after,
+.tx-megamenu > a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 0;
+  background: var(--tx-red);
+  transition: width 0.18s ease;
+}
+.tx-megamenu__trigger:hover,
+.tx-megamenu__trigger:focus-visible,
+.tx-megamenu__trigger[aria-expanded="true"],
+.tx-megamenu > a:hover,
+.tx-megamenu > a:focus-visible,
+.tx-megamenu.is-open > a {
+  color: var(--tx-navy);
+  background: transparent;
+  outline: none;
+}
+.tx-megamenu__trigger:hover::after,
+.tx-megamenu__trigger[aria-expanded="true"]::after,
+.tx-megamenu > a:hover::after,
+.tx-megamenu.is-open > a::after {
+  width: 100%;
+}
+.tx-megamenu__chev {
+  font-size: 9px;
+  line-height: 1;
+  color: var(--tx-navy);
+  margin-left: 4px;
+}
+.tx-megamenu__panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 720px;
+  /* Constrain to viewport so we don't blow past the right edge. */
+  max-width: min(880px, calc(100vw - 32px));
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.22);
+  padding: 24px 28px;
+  margin-top: 6px;
+  display: none;
+  z-index: 80;
+}
+/* Invisible bridge so the cursor can travel from trigger → panel without
+   passing through a hover-dead zone (the visual 6px gap). */
+.tx-megamenu__panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+  background: transparent;
+}
+/* Right-anchor any megamenu past the first so the panel cannot overflow
+   the viewport on the right side (e.g. "Legal Insights" trigger near the
+   right edge of the nav). When only one megamenu is rendered, leave it
+   left-anchored to its trigger. */
+.tx-megamenu + .tx-megamenu .tx-megamenu__panel,
+.tx-megamenu:last-child:not(:first-child) .tx-megamenu__panel {
+  left: auto;
+  right: 0;
+}
+.tx-megamenu[aria-expanded="true"] .tx-megamenu__panel,
+.tx-megamenu:hover .tx-megamenu__panel,
+.tx-megamenu.is-open .tx-megamenu__panel,
+.tx-megamenu__panel.is-open {
+  display: block;
+}
+.tx-megamenu__columns {
+  display: grid;
+  /* Two text columns + one CTA column — evenly distributed.
+     Used by both Legal Topics & Q&A and Legal Insights panels. */
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.tx-megamenu__col h4 {
+  font-family: var(--tx-font-display);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tx-grey);
+  margin: 0 0 12px;
+}
+.tx-megamenu__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+/* Restrict link styling to anchors that are not buttons inside the col.
+   Importantly we explicitly reset the font/letter-spacing/text-transform
+   inherited from `.tx-nav-list a` (when the panel is attached to a primary
+   menu item, the panel's anchors are descendants of `.tx-nav-list a`'s
+   target) so both Q&A and Legal Insights panels render the same way. */
+.tx-megamenu__col li > a,
+.tx-megamenu__col ul a:not(.tx-btn):not(.tx-btn-ghost):not(.tx-btn-secondary) {
+  color: var(--tx-navy);
+  text-decoration: none;
+  font-family: var(--tx-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.35;
+  transition: color 0.15s ease;
+}
+.tx-megamenu__col li > a:hover,
+.tx-megamenu__col li > a:focus-visible {
+  color: var(--tx-red);
+  text-decoration: none;
+  outline: none;
+}
+.tx-megamenu__col--cta {
+  background: #f7f8fc;
+  border-radius: 12px;
+  padding: 16px 14px;
+}
+.tx-megamenu__col--cta h4 {
+  color: var(--tx-navy);
+}
+.tx-megamenu__col--cta p {
+  font-size: 13px;
+  color: var(--tx-grey);
+  margin: 6px 0 14px;
+  line-height: 1.45;
+}
+/* The CTA button keeps its red bg + white text — beat the generic link
+   color rule above (and the global `.tx-btn { white-space: nowrap }`) with
+   explicit selectors. Width is constrained by the column, so we allow the
+   label to wrap if needed and pull letter-spacing in so common labels like
+   "Ask a Free Question" / "Visit the blog" fit on one line at desktop. */
+.tx-megamenu__col--cta .tx-btn,
+.tx-megamenu__col--cta a.tx-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: var(--tx-red);
+  color: #fff !important;
+  border-radius: 999px;
+  font-family: var(--tx-font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--tx-red-deep);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.tx-megamenu__col--cta .tx-btn:hover,
+.tx-megamenu__col--cta a.tx-btn:hover {
+  background: var(--tx-red-deep);
+  color: #fff !important;
+}
+.tx-megamenu__cta-row {
+  margin-top: 6px;
+}
+.tx-megamenu__cta-row a,
+.tx-megamenu__cta-link {
+  font-weight: 600;
+  color: var(--tx-red) !important;
+}
+.tx-megamenu__cta-row a:hover,
+.tx-megamenu__cta-link:hover {
+  color: var(--tx-red-deep) !important;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile (hamburger drawer): mega-menus are DESKTOP ONLY.
+   The panel itself is suppressed, the chevron is hidden, and the trigger
+   degrades to a plain navigation link. For mega-menus that are attached
+   to a primary-menu item, the underlying anchor still navigates to the
+   parent page (Legal Topics & Q&A, Legal Insights, etc.). Standalone
+   button-triggers (rendered as a fallback when the user did not add a
+   matching primary-menu item) are hidden entirely because they have no
+   destination URL without the panel.
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .tx-megamenu-list {
+    display: none !important;
+  }
+
+  .tx-megamenu {
+    width: 100%;
+  }
+  .tx-megamenu__trigger,
+  .tx-megamenu > a {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .tx-megamenu__chev {
+    display: none !important;
+  }
+  .tx-megamenu__panel,
+  .tx-megamenu__panel.is-open,
+  .tx-megamenu.is-open .tx-megamenu__panel,
+  .tx-megamenu:hover .tx-megamenu__panel,
+  .tx-megamenu[aria-expanded="true"] .tx-megamenu__panel {
+    display: none !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Print styles
+   ---------------------------------------------------------------------------- */
+
+@media print {
+  .tx-site-header,
+  .tx-site-footer,
+  .tx-cta-module {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/* Header inbox indicator */
+.tx-header-inbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--tx-primary, #243164);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid rgba(36, 49, 100, 0.18);
+  background: #fff;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.tx-header-inbox:hover,
+.tx-header-inbox:focus-visible {
+  background: rgba(36, 49, 100, 0.06);
+  border-color: rgba(36, 49, 100, 0.32);
+  outline: none;
+}
+.tx-header-inbox__icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.tx-header-inbox__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #c8102e;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+@media (max-width: 720px) {
+  .tx-header-inbox__label {
+    display: none;
+  }
+  .tx-header-inbox {
+    padding: 6px 10px;
+  }
+}
+

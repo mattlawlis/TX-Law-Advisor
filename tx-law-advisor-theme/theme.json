@@ -1,0 +1,255 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "layout": {
+      "contentSize": "780px",
+      "wideSize": "1240px"
+    },
+    "color": {
+      "background": true,
+      "text": true,
+      "link": true,
+      "custom": true,
+      "customDuotone": false,
+      "customGradient": true,
+      "defaultGradients": false,
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "primary-navy",     "name": "Primary Navy",     "color": "#243164" },
+        { "slug": "deep-navy",        "name": "Deep Navy",        "color": "#182246" },
+        { "slug": "lifted-navy",      "name": "Lifted Navy",      "color": "#303F78" },
+        { "slug": "advisor-blue",     "name": "Advisor Blue",     "color": "#42518B" },
+        { "slug": "primary-red",      "name": "Primary Red",      "color": "#BF2336" },
+        { "slug": "deep-red",         "name": "Deep Red",         "color": "#9F1D2D" },
+        { "slug": "signal-red",       "name": "Signal Red",       "color": "#D43A4B" },
+        { "slug": "soft-red-tint",    "name": "Soft Red Tint",    "color": "#F8D9DE" },
+        { "slug": "white",            "name": "White",            "color": "#FFFFFF" },
+        { "slug": "legal-paper",      "name": "Legal Paper",      "color": "#F5F6FA" },
+        { "slug": "soft-blue-white",  "name": "Soft Blue White",  "color": "#E8EBF4" },
+        { "slug": "cool-divider",     "name": "Cool Divider",     "color": "#D8DDEB" },
+        { "slug": "true-black",       "name": "True Black",       "color": "#000000" },
+        { "slug": "soft-black",       "name": "Soft Black",       "color": "#111111" },
+        { "slug": "charcoal-navy",    "name": "Charcoal Navy",    "color": "#252A38" },
+        { "slug": "ink-grey",         "name": "Ink Grey",         "color": "#34394D" },
+        { "slug": "muted-slate",      "name": "Muted Slate",      "color": "#5E6478" },
+        { "slug": "light-slate",      "name": "Light Slate",      "color": "#A7ADBF" },
+        { "slug": "pale-slate",       "name": "Pale Slate",       "color": "#CBD0DE" },
+        { "slug": "interface-mist",   "name": "Interface Mist",   "color": "#F1F2F6" }
+      ],
+      "gradients": [
+        {
+          "slug": "navy-deep",
+          "name": "Navy → Deep Navy",
+          "gradient": "linear-gradient(135deg, #243164 0%, #182246 100%)"
+        },
+        {
+          "slug": "navy-lifted",
+          "name": "Navy → Lifted",
+          "gradient": "linear-gradient(135deg, #243164 0%, #303F78 100%)"
+        },
+        {
+          "slug": "paper-mist",
+          "name": "Legal Paper → Mist",
+          "gradient": "linear-gradient(180deg, #FFFFFF 0%, #F1F2F6 100%)"
+        },
+        {
+          "slug": "red-signal",
+          "name": "Primary Red → Signal",
+          "gradient": "linear-gradient(135deg, #BF2336 0%, #D43A4B 100%)"
+        }
+      ]
+    },
+    "typography": {
+      "customFontSize": true,
+      "fontStyle": true,
+      "fontWeight": true,
+      "letterSpacing": true,
+      "lineHeight": true,
+      "textTransform": true,
+      "textDecoration": true,
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "fontFamily": "\"DeLaPaz\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "name": "DeLaPaz",
+          "slug": "delapaz",
+          "fontFace": [
+            {
+              "fontFamily": "DeLaPaz",
+              "fontStyle": "normal",
+              "fontWeight": "200",
+              "src": ["file:./assets/fonts/DeLaPaz-ExtraLight.otf"],
+              "fontDisplay": "swap"
+            },
+            {
+              "fontFamily": "DeLaPaz",
+              "fontStyle": "normal",
+              "fontWeight": "300",
+              "src": ["file:./assets/fonts/DeLaPaz-Light.otf"],
+              "fontDisplay": "swap"
+            },
+            {
+              "fontFamily": "DeLaPaz",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": ["file:./assets/fonts/DeLaPaz-Regular.otf"],
+              "fontDisplay": "swap"
+            },
+            {
+              "fontFamily": "DeLaPaz",
+              "fontStyle": "normal",
+              "fontWeight": "600",
+              "src": ["file:./assets/fonts/DeLaPaz-SemiBold.otf"],
+              "fontDisplay": "swap"
+            }
+          ]
+        },
+        {
+          "fontFamily": "\"DeLaPaz Caps\", \"DeLaPaz\", sans-serif",
+          "name": "DeLaPaz Caps",
+          "slug": "delapaz-caps",
+          "fontFace": [
+            {
+              "fontFamily": "DeLaPaz Caps",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": ["file:./assets/fonts/DeLaPaz-Caps-Regular.otf"],
+              "fontDisplay": "swap"
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "slug": "xs",       "name": "XS",       "size": "0.75rem", "fluid": false },
+        { "slug": "sm",       "name": "Small",    "size": "0.875rem","fluid": false },
+        { "slug": "base",     "name": "Base",     "size": "1rem",    "fluid": false },
+        { "slug": "md",       "name": "Medium",   "size": "1.125rem","fluid": { "min": "1rem",     "max": "1.125rem" } },
+        { "slug": "lg",       "name": "Large",    "size": "1.375rem","fluid": { "min": "1.125rem", "max": "1.375rem" } },
+        { "slug": "xl",       "name": "X-Large",  "size": "1.875rem","fluid": { "min": "1.375rem", "max": "1.875rem" } },
+        { "slug": "2xl",      "name": "Display",  "size": "2.625rem","fluid": { "min": "1.75rem",  "max": "2.625rem" } },
+        { "slug": "3xl",      "name": "Hero",     "size": "3.75rem", "fluid": { "min": "2.25rem",  "max": "3.75rem" } }
+      ]
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true,
+      "blockGap": true,
+      "units": ["px", "em", "rem", "%", "vh", "vw"],
+      "spacingScale": {
+        "operator": "*",
+        "increment": 1.5,
+        "steps": 7,
+        "mediumStep": 1.5,
+        "unit": "rem"
+      }
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--legal-paper)",
+      "text": "var(--wp--preset--color--soft-black)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--delapaz)",
+      "fontWeight": "300",
+      "fontSize": "1rem",
+      "lineHeight": "1.65"
+    },
+    "elements": {
+      "h1": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--delapaz)",
+          "fontWeight": "600",
+          "fontSize": "var(--wp--preset--font-size--3xl)",
+          "lineHeight": "1.05",
+          "letterSpacing": "1px",
+          "textTransform": "uppercase"
+        },
+        "color": { "text": "var(--wp--preset--color--primary-navy)" }
+      },
+      "h2": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--delapaz)",
+          "fontWeight": "600",
+          "fontSize": "var(--wp--preset--font-size--2xl)",
+          "lineHeight": "1.1",
+          "letterSpacing": "1px",
+          "textTransform": "uppercase"
+        },
+        "color": { "text": "var(--wp--preset--color--primary-navy)" }
+      },
+      "h3": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--delapaz)",
+          "fontWeight": "400",
+          "fontSize": "var(--wp--preset--font-size--xl)",
+          "lineHeight": "1.2",
+          "letterSpacing": "1px",
+          "textTransform": "uppercase"
+        },
+        "color": { "text": "var(--wp--preset--color--primary-navy)" }
+      },
+      "h4": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--delapaz)",
+          "fontWeight": "600",
+          "fontSize": "var(--wp--preset--font-size--lg)",
+          "lineHeight": "1.25",
+          "letterSpacing": "1px",
+          "textTransform": "uppercase"
+        }
+      },
+      "h5": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--delapaz)",
+          "fontWeight": "600",
+          "fontSize": "var(--wp--preset--font-size--md)",
+          "letterSpacing": "1px",
+          "textTransform": "uppercase"
+        }
+      },
+      "h6": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--delapaz)",
+          "fontWeight": "600",
+          "fontSize": "var(--wp--preset--font-size--sm)",
+          "letterSpacing": "1px",
+          "textTransform": "uppercase"
+        }
+      },
+      "link": {
+        "color": { "text": "var(--wp--preset--color--primary-red)" },
+        ":hover": {
+          "color": { "text": "var(--wp--preset--color--deep-red)" }
+        }
+      },
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--primary-red)",
+          "text": "var(--wp--preset--color--white)"
+        },
+        "border": { "radius": "999px" },
+        "spacing": { "padding": { "top": "0.85rem", "bottom": "0.85rem", "left": "1.75rem", "right": "1.75rem" } },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--delapaz)",
+          "fontWeight": "600",
+          "fontSize": "var(--wp--preset--font-size--sm)",
+          "letterSpacing": "1px",
+          "textTransform": "uppercase"
+        },
+        ":hover": {
+          "color": { "background": "var(--wp--preset--color--deep-red)" }
+        }
+      }
+    }
+  }
+}

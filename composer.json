@@ -1,0 +1,16 @@
+{
+  "name": "lawlessmedia/tx-law-advisor",
+  "description": "Production-grade attorney directory plugin for txlawadvisor.com",
+  "type": "wordpress-plugin",
+  "require": {
+    "stripe/stripe-php": "^16.6"
+  },
+  "autoload": {
+    "classmap": [
+      "includes/"
+    ]
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
